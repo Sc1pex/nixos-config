@@ -42,6 +42,8 @@
     p7zip
     distrobox
     rclone
+    powertop
+    jq
     # languages
     rustup
     nodejs_26
