@@ -8,7 +8,8 @@ let
     ${lib.getExe pkgs.python3Minimal} ${../themes/make-vscode-themes.py} \
       ${extension pkgs.vscode-extensions.catppuccin.catppuccin-vsc "catppuccin.catppuccin-vsc"} \
       ${extension pkgs.vscode-extensions.enkia.tokyo-night "enkia.tokyo-night"} \
-      ${pkgs.vimPlugins.tokyonight-nvim} ${../themes/dux/catppuccin.json} $out
+      ${pkgs.vimPlugins.tokyonight-nvim} ${pkgs.vscode}/lib/vscode/resources/app/extensions/theme-defaults/themes \
+      ${../themes/dux} $out
   '';
   # Only the 16 colours: background, text and cursor come from Dux
   palettes = pkgs.runCommand "terminal-palettes" { } ''

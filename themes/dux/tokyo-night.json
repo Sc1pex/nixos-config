@@ -1,23 +1,21 @@
 {
   "id": "tokyo-night",
   "name": "Tokyo Night",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "folke/tokyonight.nvim colours",
   "description": "Night, Storm and Moon",
   "dark": {},
   "light": {},
   "variants": {
-    "default": "night",
-    "options": [
+    "type": "multi",
+    "defaults": {
+      "dark": { "flavor": "night", "accent": "blue" }
+    },
+    "flavors": [
       {
         "id": "night",
         "name": "Night",
         "dark": {
-          "primary": "#7aa2f7",
-          "primaryText": "#16161e",
-          "primaryContainer": "#394b70",
-          "secondary": "#bb9af7",
-          "surfaceTint": "#2b3350",
           "background": "#1a1b26",
           "backgroundText": "#c0caf5",
           "surface": "#16161e",
@@ -33,18 +31,12 @@
           "error": "#f7768e",
           "warning": "#e0af68",
           "info": "#7dcfff"
-        },
-        "light": {}
+        }
       },
       {
         "id": "storm",
         "name": "Storm",
         "dark": {
-          "primary": "#7aa2f7",
-          "primaryText": "#1f2335",
-          "primaryContainer": "#394b70",
-          "secondary": "#bb9af7",
-          "surfaceTint": "#333d5c",
           "background": "#24283b",
           "backgroundText": "#c0caf5",
           "surface": "#1f2335",
@@ -60,18 +52,12 @@
           "error": "#f7768e",
           "warning": "#e0af68",
           "info": "#7dcfff"
-        },
-        "light": {}
+        }
       },
       {
         "id": "moon",
         "name": "Moon",
         "dark": {
-          "primary": "#82aaff",
-          "primaryText": "#1e2030",
-          "primaryContainer": "#394b70",
-          "secondary": "#c099ff",
-          "surfaceTint": "#2f3b5c",
           "background": "#222436",
           "backgroundText": "#c8d3f5",
           "surface": "#1e2030",
@@ -87,8 +73,72 @@
           "error": "#ff757f",
           "warning": "#ffc777",
           "info": "#86e1fc"
-        },
-        "light": {}
+        }
+      }
+    ],
+    "accents": [
+      {
+        "id": "blue",
+        "name": "Blue",
+        "night": { "primary": "#7aa2f7", "secondary": "#bb9af7", "primaryText": "#16161e", "primaryContainer": "#394b70", "surfaceTint": "#2b3350" },
+        "storm": { "primary": "#7aa2f7", "secondary": "#bb9af7", "primaryText": "#1f2335", "primaryContainer": "#394b70", "surfaceTint": "#333d5c" },
+        "moon": { "primary": "#82aaff", "secondary": "#c099ff", "primaryText": "#1e2030", "primaryContainer": "#394b70", "surfaceTint": "#2f3b5c" }
+      },
+      {
+        "id": "cyan",
+        "name": "Cyan",
+        "night": { "primary": "#7dcfff", "secondary": "#7aa2f7", "primaryText": "#16161e", "primaryContainer": "#3d5a72", "surfaceTint": "#2c3b4d" },
+        "storm": { "primary": "#7dcfff", "secondary": "#7aa2f7", "primaryText": "#1f2335", "primaryContainer": "#436280", "surfaceTint": "#34465e" },
+        "moon": { "primary": "#86e1fc", "secondary": "#82aaff", "primaryText": "#1e2030", "primaryContainer": "#45667b", "surfaceTint": "#34465a" }
+      },
+      {
+        "id": "teal",
+        "name": "Teal",
+        "night": { "primary": "#1abc9c", "secondary": "#7dcfff", "primaryText": "#16161e", "primaryContainer": "#1a534f", "surfaceTint": "#1a383b" },
+        "storm": { "primary": "#1abc9c", "secondary": "#7dcfff", "primaryText": "#1f2335", "primaryContainer": "#205c5d", "surfaceTint": "#22434c" },
+        "moon": { "primary": "#4fd6be", "secondary": "#86e1fc", "primaryText": "#1e2030", "primaryContainer": "#326266", "surfaceTint": "#2a444e" }
+      },
+      {
+        "id": "green",
+        "name": "Green",
+        "night": { "primary": "#9ece6a", "secondary": "#1abc9c", "primaryText": "#16161e", "primaryContainer": "#485a3e", "surfaceTint": "#323b32" },
+        "storm": { "primary": "#9ece6a", "secondary": "#1abc9c", "primaryText": "#1f2335", "primaryContainer": "#4f624b", "surfaceTint": "#3a4643" },
+        "moon": { "primary": "#c3e88d", "secondary": "#4fd6be", "primaryText": "#1e2030", "primaryContainer": "#5a6954", "surfaceTint": "#3f4746" }
+      },
+      {
+        "id": "yellow",
+        "name": "Yellow",
+        "night": { "primary": "#e0af68", "secondary": "#ff9e64", "primaryText": "#16161e", "primaryContainer": "#5f4f3d", "surfaceTint": "#3e3632" },
+        "storm": { "primary": "#e0af68", "secondary": "#ff9e64", "primaryText": "#1f2335", "primaryContainer": "#66574b", "surfaceTint": "#464043" },
+        "moon": { "primary": "#ffc777", "secondary": "#ff966c", "primaryText": "#1e2030", "primaryContainer": "#6f5d4d", "surfaceTint": "#4a4142" }
+      },
+      {
+        "id": "orange",
+        "name": "Orange",
+        "night": { "primary": "#ff9e64", "secondary": "#e0af68", "primaryText": "#16161e", "primaryContainer": "#6a493c", "surfaceTint": "#433331" },
+        "storm": { "primary": "#ff9e64", "secondary": "#e0af68", "primaryText": "#1f2335", "primaryContainer": "#715149", "surfaceTint": "#4b3d42" },
+        "moon": { "primary": "#ff966c", "secondary": "#ffc777", "primaryText": "#1e2030", "primaryContainer": "#6f4c49", "surfaceTint": "#4a3940" }
+      },
+      {
+        "id": "red",
+        "name": "Red",
+        "night": { "primary": "#f7768e", "secondary": "#ff9e64", "primaryText": "#16161e", "primaryContainer": "#673b4a", "surfaceTint": "#422b39" },
+        "storm": { "primary": "#f7768e", "secondary": "#ff9e64", "primaryText": "#1f2335", "primaryContainer": "#6e4358", "surfaceTint": "#4a364a" },
+        "moon": { "primary": "#ff757f", "secondary": "#ff966c", "primaryText": "#1e2030", "primaryContainer": "#6f4050", "surfaceTint": "#4a3343" }
+      },
+      {
+        "id": "magenta",
+        "name": "Magenta",
+        "night": { "primary": "#bb9af7", "secondary": "#7aa2f7", "primaryText": "#16161e", "primaryContainer": "#52476f", "surfaceTint": "#37324c" },
+        "storm": { "primary": "#bb9af7", "secondary": "#7aa2f7", "primaryText": "#1f2335", "primaryContainer": "#59507d", "surfaceTint": "#3f3d5d" },
+        "moon": { "primary": "#c099ff", "secondary": "#82aaff", "primaryText": "#1e2030", "primaryContainer": "#594d7c", "surfaceTint": "#3e395a" }
+      },
+      {
+        "id": "purple",
+        "name": "Purple",
+        "night": { "primary": "#9d7cd8", "secondary": "#bb9af7", "primaryText": "#16161e", "primaryContainer": "#483d64", "surfaceTint": "#322c46" },
+        "storm": { "primary": "#9d7cd8", "secondary": "#bb9af7", "primaryText": "#1f2335", "primaryContainer": "#4e4572", "surfaceTint": "#3a3757" },
+        "moon": { "primary": "#fca7ea", "secondary": "#c099ff", "primaryText": "#1e2030", "primaryContainer": "#6e5275", "surfaceTint": "#493c56" }
       }
     ]
   }

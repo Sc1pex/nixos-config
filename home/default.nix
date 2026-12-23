@@ -61,6 +61,10 @@ in
     # Shortcuts. The settings of both are seeded below, because their menus and the theme switch write to them.
     "Code/User/keybindings.json".source = ./vscode/keybindings.json;
     "zed/keymap.json".source = ./zed/keymap.json;
+    "dms/themes" = {
+      source = themes;
+      recursive = true;
+    };
   };
 
   xdg.desktopEntries."com.anthropic.Claude" = {
@@ -77,9 +81,6 @@ in
     seed() { [ -e "$2" ] || run install -Dm644 "$1" "$2"; }
     seed ${./vscode/settings.json} "${config.xdg.configHome}/Code/User/settings.json"
     seed ${./zed/settings.json} "${config.xdg.configHome}/zed/settings.json"
-    (cd ${themes} && find . -type f) | while read -r file; do
-      seed "${themes}/$file" "${config.xdg.configHome}/dms/themes/$file"
-    done
     seed ${duxSettings} "${config.xdg.configHome}/dms/settings.json"
     seed ${./dux/plugin_settings.json} "${config.xdg.configHome}/dms/plugin_settings.json"
     seed ${./dux/session.json} "${config.xdg.stateHome}/dms/session.json"

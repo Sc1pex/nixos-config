@@ -37,6 +37,14 @@ local function apply()
     end
     local set, problem = pcall(vim.cmd.colorscheme, theme.colorscheme)
     if not set then vim.notify("Theme from Dux: " .. problem, vim.log.levels.WARN) end
+    if set and type(theme.colour) == "string" then
+        for _, group in ipairs({ "CursorLineNr", "FloatBorder", "FloatTitle", "WinSeparator", "FzfLuaBorder", "FzfLuaTitle",
+            "BlinkCmpMenuBorder", "BlinkCmpDocBorder", "BlinkCmpLabelMatch" }) do
+            local look = vim.api.nvim_get_hl(0, { name = group, link = false })
+            look.fg = theme.colour
+            vim.api.nvim_set_hl(0, group, look)
+        end
+    end
 end
 
 apply()

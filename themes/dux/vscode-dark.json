@@ -1,30 +1,80 @@
 {
   "id": "vscode-dark",
   "name": "VS Code Dark",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "VS Code colours",
   "description": "Dark Modern",
-  "dark": {
-    "primary": "#4daafc",
-    "primaryText": "#181818",
-    "primaryContainer": "#04395e",
-    "secondary": "#9cdcfe",
-    "surfaceTint": "#1f3347",
-    "background": "#1f1f1f",
-    "backgroundText": "#cccccc",
-    "surface": "#181818",
-    "surfaceText": "#cccccc",
-    "surfaceVariant": "#1f1f1f",
-    "surfaceVariantText": "#9d9d9d",
-    "outline": "#6e7681",
-    "surfaceContainerLowest": "#141414",
-    "surfaceContainerLow": "#181818",
-    "surfaceContainer": "#1f1f1f",
-    "surfaceContainerHigh": "#2b2b2b",
-    "surfaceContainerHighest": "#3c3c3c",
-    "error": "#f85149",
-    "warning": "#cca700",
-    "info": "#3794ff"
-  },
-  "light": {}
+  "dark": {},
+  "light": {},
+  "variants": {
+    "type": "multi",
+    "defaults": {
+      "dark": { "flavor": "default", "accent": "blue" }
+    },
+    "flavors": [
+      {
+        "id": "default",
+        "name": "Dark Modern",
+        "dark": {
+          "background": "#1f1f1f",
+          "backgroundText": "#cccccc",
+          "surface": "#181818",
+          "surfaceText": "#cccccc",
+          "surfaceVariant": "#1f1f1f",
+          "surfaceVariantText": "#9d9d9d",
+          "outline": "#6e7681",
+          "surfaceContainerLowest": "#141414",
+          "surfaceContainerLow": "#181818",
+          "surfaceContainer": "#1f1f1f",
+          "surfaceContainerHigh": "#2b2b2b",
+          "surfaceContainerHighest": "#3c3c3c",
+          "error": "#f85149",
+          "warning": "#cca700",
+          "info": "#3794ff"
+        }
+      }
+    ],
+    "accents": [
+      {
+        "id": "blue",
+        "name": "Blue",
+        "default": { "primary": "#4daafc", "secondary": "#9cdcfe", "primaryText": "#181818", "primaryContainer": "#04395e", "surfaceTint": "#1f3347" }
+      },
+      {
+        "id": "cyan",
+        "name": "Cyan",
+        "default": { "primary": "#9cdcfe", "secondary": "#4daafc", "primaryText": "#181818", "primaryContainer": "#4b616d", "surfaceTint": "#364147" }
+      },
+      {
+        "id": "teal",
+        "name": "Teal",
+        "default": { "primary": "#4ec9b0", "secondary": "#9cdcfe", "primaryText": "#181818", "primaryContainer": "#2f5a52", "surfaceTint": "#273e39" }
+      },
+      {
+        "id": "green",
+        "name": "Green",
+        "default": { "primary": "#89d185", "secondary": "#4ec9b0", "primaryText": "#181818", "primaryContainer": "#445d43", "surfaceTint": "#323f31" }
+      },
+      {
+        "id": "yellow",
+        "name": "Yellow",
+        "default": { "primary": "#dcdcaa", "secondary": "#ce9178", "primaryText": "#181818", "primaryContainer": "#616150", "surfaceTint": "#414138" }
+      },
+      {
+        "id": "orange",
+        "name": "Orange",
+        "default": { "primary": "#ce9178", "secondary": "#dcdcaa", "primaryText": "#181818", "primaryContainer": "#5c473e", "surfaceTint": "#3e342f" }
+      },
+      {
+        "id": "red",
+        "name": "Red",
+        "default": { "primary": "#f44747", "secondary": "#ce9178", "primaryText": "#181818", "primaryContainer": "#6a2d2d", "surfaceTint": "#452626" }
+      },
+      {
+        "id": "purple",
+        "name": "Purple",
+        "default": { "primary": "#c586c0", "secondary": "#4daafc", "primaryText": "#181818", "primaryContainer": "#594357", "surfaceTint": "#3d323c" }
+      }
+    ]
+  }
 }

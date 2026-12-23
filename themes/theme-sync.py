@@ -34,7 +34,7 @@ def write(path, text):
 
 
 def chosen():
-    """The theme, variant and accent selected in Dux"""
+    """The theme, variant and accent selected in Dux, and the accent's colour if it isn't the theme's own"""
     dux = json.loads(read(config + "/dms/settings.json") or "{}")
     file = (dux.get("customThemeFile") or "").replace("~", home, 1)
     if dux.get("currentThemeName") != "custom" or not file or not read(file):
@@ -45,10 +45,13 @@ def chosen():
     if variants.get("type") == "multi":
         light = json.loads(read(state + "/dms/session.json") or "{}").get("isLightMode")
         mode = "light" if light else "dark"
-        picked = {**variants.get("defaults", {}).get(mode, {}), **((picked or {}).get(mode) or {})}
-        accent = next((a["name"] for a in variants["accents"] if a["id"] == picked.get("accent")), "")
-        return name, picked.get("flavor"), picked.get("accent"), accent
-    return name, picked if isinstance(picked, str) and picked else variants.get("default", "default"), None, ""
+        stored = picked if isinstance(picked, dict) else {}
+        picked = {**variants["defaults"].get(mode, variants["defaults"]["dark"]), **(stored.get(mode) or {})}
+        accent = next((a for a in variants["accents"] if a["id"] == picked.get("accent")), {})
+        own = picked.get("accent") == variants["defaults"].get(mode, variants["defaults"]["dark"])["accent"]
+        colour = None if own else accent.get(picked.get("flavor"), {}).get("primary")
+        return name, picked.get("flavor"), picked.get("accent"), accent.get("name", ""), colour
+    return name, picked if isinstance(picked, str) and picked else variants.get("default", "default"), None, "", None
 
 
 def set_vscode(theme):
@@ -81,10 +84,15 @@ names = apps.get(now[0], {}).get(now[1]) if now else None
 if not names:
     print("Not one of the listed themes, leaving the programs as they are:", now)
     sys.exit()
-theme, variant, accent, accent_name = now
-if set_vscode(names["vscode"].replace("{accent}", accent_name)):
-    print("VS Code:", names["vscode"].replace("{accent}", accent_name))
-if write(state + "/theme-sync/neovim.json", json.dumps({"colorscheme": names["neovim"], "accent": accent}) + "\n"):
+theme, variant, accent, accent_name, colour = now
+vscode = names["vscode"].replace("{accent}", accent_name)
+if "{accent}" in names["vscode"]:
+    colour = None  # this one has accents of its own everywhere
+elif colour:
+    vscode += " " + accent_name
+if set_vscode(vscode):
+    print("VS Code:", vscode)
+if write(state + "/theme-sync/neovim.json", json.dumps({"colorscheme": names["neovim"], "accent": accent, "colour": colour}) + "\n"):
     print("Neovim:", names["neovim"], accent or "")
 if write(config + "/ghostty/themes/theme-palette", read(f"{palettes}/{names['ghostty']}")):
     print("Ghostty:", names["ghostty"])
