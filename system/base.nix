@@ -57,4 +57,7 @@
 
   # Lets programs built for other distributions start
   programs.nix-ld.enable = true;
+
+  # Otherwise the next login waits up to 90 seconds for a program that does not quit
+  systemd.user.settings.Manager.DefaultTimeoutStopSec = "10s";
 }
