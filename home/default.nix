@@ -63,6 +63,15 @@ in
     "zed/keymap.json".source = ./zed/keymap.json;
   };
 
+  xdg.desktopEntries."com.anthropic.Claude" = {
+    name = "Claude";
+    icon = "claude-desktop";
+    exec = "distrobox-enter -n claude-desktop -- claude-desktop --password-store=gnome-libsecret %U";
+    mimeType = [ "x-scheme-handler/claude" ];
+    categories = [ "Utility" "Development" ];
+    settings.StartupWMClass = "com.anthropic.Claude";
+  };
+
   # The seeded files
   home.activation.seed = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     seed() { [ -e "$2" ] || run install -Dm644 "$1" "$2"; }
