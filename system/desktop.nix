@@ -97,10 +97,17 @@ in
     enableGnomeKeyring = true;
     howdy.enable = true;
   };
-  security.pam.howdy.enable = false; # only the lock screen: with sudo, any program could become root while you sit here
+  security.pam.services.sudo.howdy.enable = true;
+  security.pam.howdy.enable = false;
   services.howdy = {
     enable = true;
     control = "sufficient";
+    package = pkgs.howdy.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [
+        ../patches/howdy-ir-light.patch
+        ../patches/howdy-close-window.patch
+      ];
+    });
   };
 
   # Dux may set Chromium's theme colour, and only that, without asking for a password

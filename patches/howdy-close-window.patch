@@ -1,0 +1,8 @@
+--- a/howdy-gtk/bin/howdy-gtk.in
++++ b/howdy-gtk/bin/howdy-gtk.in
+@@ -1,3 +1,3 @@
+ #!/bin/sh
+ 
+-@python_path@ "@script_path@" "$@"
+\ No newline at end of file
++exec @python_path@ "@script_path@" "$@"
