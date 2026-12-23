@@ -1,0 +1,12 @@
+{
+    "id": "powerLimit",
+    "name": "Power Limit",
+    "description": "Set how much power the processor and graphics may use, separately for plugged in and battery",
+    "version": "1.0.0",
+    "author": "scipex",
+    "type": "widget",
+    "capabilities": ["control-center"],
+    "component": "./PowerLimit.qml",
+    "icon": "speed",
+    "permissions": []
+}

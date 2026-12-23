@@ -1,0 +1,95 @@
+{
+  "id": "tokyo-night",
+  "name": "Tokyo Night",
+  "version": "1.0.0",
+  "author": "folke/tokyonight.nvim colours",
+  "description": "Night, Storm and Moon",
+  "dark": {},
+  "light": {},
+  "variants": {
+    "default": "night",
+    "options": [
+      {
+        "id": "night",
+        "name": "Night",
+        "dark": {
+          "primary": "#7aa2f7",
+          "primaryText": "#16161e",
+          "primaryContainer": "#394b70",
+          "secondary": "#bb9af7",
+          "surfaceTint": "#2b3350",
+          "background": "#1a1b26",
+          "backgroundText": "#c0caf5",
+          "surface": "#16161e",
+          "surfaceText": "#c0caf5",
+          "surfaceVariant": "#1a1b26",
+          "surfaceVariantText": "#a9b1d6",
+          "outline": "#565f89",
+          "surfaceContainerLowest": "#0c0e14",
+          "surfaceContainerLow": "#16161e",
+          "surfaceContainer": "#1a1b26",
+          "surfaceContainerHigh": "#292e42",
+          "surfaceContainerHighest": "#3b4261",
+          "error": "#f7768e",
+          "warning": "#e0af68",
+          "info": "#7dcfff"
+        },
+        "light": {}
+      },
+      {
+        "id": "storm",
+        "name": "Storm",
+        "dark": {
+          "primary": "#7aa2f7",
+          "primaryText": "#1f2335",
+          "primaryContainer": "#394b70",
+          "secondary": "#bb9af7",
+          "surfaceTint": "#333d5c",
+          "background": "#24283b",
+          "backgroundText": "#c0caf5",
+          "surface": "#1f2335",
+          "surfaceText": "#c0caf5",
+          "surfaceVariant": "#24283b",
+          "surfaceVariantText": "#a9b1d6",
+          "outline": "#565f89",
+          "surfaceContainerLowest": "#1b1e2d",
+          "surfaceContainerLow": "#1f2335",
+          "surfaceContainer": "#24283b",
+          "surfaceContainerHigh": "#2f3549",
+          "surfaceContainerHighest": "#3b4261",
+          "error": "#f7768e",
+          "warning": "#e0af68",
+          "info": "#7dcfff"
+        },
+        "light": {}
+      },
+      {
+        "id": "moon",
+        "name": "Moon",
+        "dark": {
+          "primary": "#82aaff",
+          "primaryText": "#1e2030",
+          "primaryContainer": "#394b70",
+          "secondary": "#c099ff",
+          "surfaceTint": "#2f3b5c",
+          "background": "#222436",
+          "backgroundText": "#c8d3f5",
+          "surface": "#1e2030",
+          "surfaceText": "#c8d3f5",
+          "surfaceVariant": "#222436",
+          "surfaceVariantText": "#828bb8",
+          "outline": "#636da6",
+          "surfaceContainerLowest": "#191b29",
+          "surfaceContainerLow": "#1e2030",
+          "surfaceContainer": "#222436",
+          "surfaceContainerHigh": "#2f334d",
+          "surfaceContainerHighest": "#3b4261",
+          "error": "#ff757f",
+          "warning": "#ffc777",
+          "info": "#86e1fc"
+        },
+        "light": {}
+      }
+    ]
+  }
+}

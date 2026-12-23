@@ -1,0 +1,12 @@
+{
+    "id": "hdr",
+    "name": "HDR",
+    "description": "Turn HDR on and off for the laptop screen",
+    "version": "1.0.0",
+    "author": "scipex",
+    "type": "widget",
+    "capabilities": ["control-center"],
+    "component": "./Hdr.qml",
+    "icon": "hdr_on",
+    "permissions": []
+}

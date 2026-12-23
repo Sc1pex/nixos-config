@@ -1,0 +1,48 @@
+{
+  "catppuccin": {
+    "mocha": {
+      "vscode": "Catppuccin Mocha {accent}",
+      "neovim": "catppuccin-mocha",
+      "ghostty": "Catppuccin Mocha"
+    },
+    "macchiato": {
+      "vscode": "Catppuccin Macchiato {accent}",
+      "neovim": "catppuccin-macchiato",
+      "ghostty": "Catppuccin Macchiato"
+    },
+    "frappe": {
+      "vscode": "Catppuccin Frappe {accent}",
+      "neovim": "catppuccin-frappe",
+      "ghostty": "Catppuccin Frappe"
+    },
+    "latte": {
+      "vscode": "Catppuccin Latte {accent}",
+      "neovim": "catppuccin-latte",
+      "ghostty": "Catppuccin Latte"
+    }
+  },
+  "tokyo-night": {
+    "night": {
+      "vscode": "Tokyo Night",
+      "neovim": "tokyonight-night",
+      "ghostty": "TokyoNight Night"
+    },
+    "storm": {
+      "vscode": "Tokyo Night Storm",
+      "neovim": "tokyonight-storm",
+      "ghostty": "TokyoNight Storm"
+    },
+    "moon": {
+      "vscode": "Tokyo Night Moon",
+      "neovim": "tokyonight-moon",
+      "ghostty": "TokyoNight Moon"
+    }
+  },
+  "vscode-dark": {
+    "default": {
+      "vscode": "Dark Modern",
+      "neovim": "vscode",
+      "ghostty": "Dark Modern"
+    }
+  }
+}

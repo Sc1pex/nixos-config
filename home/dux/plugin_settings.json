@@ -1,0 +1,11 @@
+{
+  "powerLimit": {
+    "enabled": true
+  },
+  "dankKDEConnect": {
+    "enabled": true
+  },
+  "hdr": {
+    "enabled": true
+  }
+}
