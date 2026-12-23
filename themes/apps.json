@@ -42,7 +42,7 @@
     "default": {
       "vscode": "Dark Modern",
       "neovim": "vscode",
-      "ghostty": "VS Code Dark"
+      "ghostty": "Dark Modern"
     }
   }
 }
