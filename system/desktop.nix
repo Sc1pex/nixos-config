@@ -93,7 +93,15 @@ in
 
   # Password rules for Dux's lock screen. Without this, Dux writes its own copy into the home folder,
   # with paths that a later cleanup of old packages could remove.
-  security.pam.services.dankshell.enableGnomeKeyring = true;
+  security.pam.services.dankshell = {
+    enableGnomeKeyring = true;
+    howdy.enable = true;
+  };
+  security.pam.howdy.enable = false; # only the lock screen: with sudo, any program could become root while you sit here
+  services.howdy = {
+    enable = true;
+    control = "sufficient";
+  };
 
   # Dux may set Chromium's theme colour, and only that, without asking for a password
   security.polkit.extraConfig = ''
