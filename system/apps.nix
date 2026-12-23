@@ -51,6 +51,7 @@ in
     (dux "dux-edit")
     (dux "dux-search")
     transmission_4-gtk
+    mission-center
     (blender.override { oneapiSupport = true; })
   ];
 
@@ -156,7 +157,6 @@ in
       "org.kicad.KiCad"
       "org.libreoffice.LibreOffice"
       "io.gitlab.adhami3310.Impression"
-      "io.missioncenter.MissionCenter"
     ];
     overrides.settings."com.heroicgameslauncher.hgl".Context.filesystems = [ "~/Games" ];
     update.auto = {
