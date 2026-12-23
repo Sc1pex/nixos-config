@@ -84,6 +84,12 @@ in
     gnomeExtensions.tailscale-status
   ];
 
+  # Its Energy Saver limits videos to 30 frames per second
+  programs.chromium = {
+    enable = true;
+    extraOpts.BatterySaverModeAvailability = 0;
+  };
+
   # Electron and Chromium apps use Wayland directly
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
