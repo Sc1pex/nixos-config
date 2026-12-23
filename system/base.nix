@@ -19,7 +19,10 @@
   };
 
   services = {
-    tailscale.enable = true;
+    tailscale = {
+      enable = true;
+      extraSetFlags = [ "--operator=scipex" ];
+    };
     printing.enable = true;
     avahi = {
       enable = true;

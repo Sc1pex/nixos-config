@@ -10,7 +10,7 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
 
     # My fork: Dux 2.2.1 with my own changes, on the branch "laptop"
-    dux.url = "github:Sc1pex/dux-shell/v2.2.1-custom.2";
+    dux.url = "github:Sc1pex/dux-shell/v2.2.1-custom.3";
     dux-files.url = "github:duxlabs-dev/dux-files/v2.2.1";
     dux-calendar.url = "github:duxlabs-dev/dux-calendar/v2.2.1";
     dux-edit.url = "github:duxlabs-dev/dux-edit/v2.2.1";

@@ -1,4 +1,4 @@
-# The terminal: Ghostty, fish, starship and tmux
+# The terminal: Ghostty, fish, starship and tmux, with Git and SSH
 { pkgs, ... }:
 let
   # Not in nixpkgs, so from GitHub. To update it: a newer rev, then the hash that the failed build prints.
@@ -51,6 +51,23 @@ in
         # fish 4.3+ default theme leaves commands uncolored; keep the old blue
         set -g fish_color_command blue
       '';
+    };
+
+    git = {
+      enable = true;
+      settings.user = {
+        name = "Sc1pex";
+        email = "scipex.dev@gmail.com";
+      };
+    };
+
+    ssh = {
+      enable = true;
+      enableDefaultConfig = false;
+      settings.ociarm = {
+        HostName = "arm-server";
+        User = "ubuntu";
+      };
     };
 
     starship = {
