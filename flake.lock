@@ -72,16 +72,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798055820,
-        "narHash": "sha256-PXeCQvQzeQiwgz6yewnOX+3BoNHtztDR+eid5BV/4Uo=",
+        "lastModified": 1798063758,
+        "narHash": "sha256-yd1Ld/gQBi5sYAqhm/lhYGfuU/r0S/RJH4oVEc4evDk=",
         "owner": "Sc1pex",
         "repo": "dux-shell",
-        "rev": "bd0cfb5c7704ffa14b00b461de86bd328b1ad474",
+        "rev": "b88c794e803a09298597e69ca963da397026b313",
         "type": "github"
       },
       "original": {
         "owner": "Sc1pex",
-        "ref": "v2.2.1-custom.3",
+        "ref": "v2.2.1-custom.4",
         "repo": "dux-shell",
         "type": "github"
       }
