@@ -14,7 +14,9 @@ let
   palettes = pkgs.runCommand "terminal-palettes" { } ''
     mkdir $out
     ${lib.getExe pkgs.jq} -r '.[][].ghostty' ${../themes/apps.json} | while read -r name; do
-      grep '^palette' "${pkgs.ghostty}/share/ghostty/themes/$name" > "$out/$name"
+      file="${../themes/ghostty}/$name"
+      [ -e "$file" ] || file="${pkgs.ghostty}/share/ghostty/themes/$name"
+      grep '^palette' "$file" > "$out/$name"
     done
   '';
   theme-sync = pkgs.writeShellScriptBin "theme-sync" ''

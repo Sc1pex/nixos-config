@@ -76,7 +76,9 @@ in
           extraConfig = ''
             set -g @tmux2k-theme "duo"
             set -g @tmux2k-icons-only true
-            set -g @tmux2k-duo-bg "#1a1b26"
+            set -g @tmux2k-duo-bg "default"
+            set -g @tmux2k-duo-fg "default"
+            set -g @tmux2k-pane-border "brightblack"
             set -g @tmux2k-left-plugins " "
             set -g @tmux2k-window-list-alignment "left"
             set -g @tmux2k-right-plugins "cwd"

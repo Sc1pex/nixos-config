@@ -36,6 +36,7 @@ local floating = {
     { class = "^(org\\.kde\\.kdeconnect.*)$",      size = "900 700" },
     { class = "^(xdg-desktop-portal-gtk)$",          size = "1000 700" }, -- open and save dialogs
     { class = "^(com\\.github\\.tchx84\\.Flatseal)$", size = "1100 800" },
+    { class = "^(chrome-nngceckbapebfimnlniiiahkandclblb.*)$" }, -- Bitwarden's window in Chromium
 }
 for i, w in ipairs(floating) do
     hl.window_rule({ name = "floating-" .. i, match = { class = w.class }, float = true, center = true, size = w.size })
