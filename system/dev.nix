@@ -29,6 +29,7 @@
     jetbrains-toolbox
     # shell
     btop
+    htop
     eza
     fd
     ripgrep
