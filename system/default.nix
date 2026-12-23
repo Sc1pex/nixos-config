@@ -8,6 +8,7 @@
     ./power.nix
     ./base.nix
     ./desktop.nix
+    ./face-login.nix
     ./apps.nix
     ./dev.nix
     ./themes.nix
