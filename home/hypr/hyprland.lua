@@ -59,11 +59,12 @@ local stacking   = require("stacking")
 local function run(cmd) return hl.dsp.exec_cmd("uwsm app -- " .. cmd) end
 local function dms(args) return hl.dsp.exec_cmd("dms ipc call " .. args) end
 
--- Touchpad, with three or four fingers like GNOME: sideways follows your fingers to the next workspace,
--- up opens the overview, down closes it
+-- Touchpad: three fingers sideways switch windows like Alt+Tab, four follow your fingers to the next workspace.
+-- Up with either opens the overview, down closes it.
 local function on_start(dispatcher) return { start = function() hl.dispatch(dispatcher) end } end
+hl.gesture({ fingers = 3, direction = "horizontal", action = windows.swipe() })
+hl.gesture({ fingers = 4, direction = "horizontal", action = "workspace" })
 for fingers = 3, 4 do
-    hl.gesture({ fingers = fingers, direction = "horizontal", action = "workspace" })
     hl.gesture({ fingers = fingers, direction = "up",   action = on_start(dms("hypr openOverview")) })
     hl.gesture({ fingers = fingers, direction = "down", action = on_start(dms("hypr closeOverview")) })
 end
