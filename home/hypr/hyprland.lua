@@ -23,6 +23,9 @@ hl.config({
         workspace_swipe_cancel_ratio = 0.3,
     },
 })
+-- Older (X11) apps draw themselves at 150%, like the laptop screen
+hl.on("hyprland.start", function() hl.exec_cmd("echo Xft.dpi: 144 | xrdb -merge") end)
+
 -- mpv dims HDR video without this
 hl.window_rule({ name = "mpv-hdr", match = { class = "^(mpv)$" }, tonemap = "off" })
 

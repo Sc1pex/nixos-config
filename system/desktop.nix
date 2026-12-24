@@ -76,6 +76,7 @@ in
     wl-clipboard
     brightnessctl
     playerctl
+    xrdb
     sushi
     # for the GNOME session
     gnomeExtensions.appindicator
