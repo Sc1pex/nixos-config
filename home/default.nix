@@ -93,6 +93,8 @@ in
     settings.StartupWMClass = "Vivado";
   };
 
+  home.file."distrobox-homes/vivado/.local/share/fonts/geist".source = "${pkgs.geist-font}/share/fonts/opentype";
+
   # The seeded files
   home.activation.seed = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     seed() { [ -e "$2" ] || run install -Dm644 "$1" "$2"; }
