@@ -47,6 +47,14 @@ in
       export GTK_USE_PORTAL=1
       export GDK_DEBUG=portals
     '';
+    "rclone/rclone.conf".text = ''
+      [ociarm]
+      type = sftp
+      ssh = ssh ociarm
+      shell_type = unix
+      md5sum_command = md5sum
+      sha1sum_command = sha1sum
+    '';
     # GNOME and KDE apps follow Dux too: it writes its colours to the files named here
     "gtk-4.0/gtk.css".text = ''
       @import url("dank-colors.css");
@@ -97,13 +105,11 @@ in
     build-dir = "{cargo-cache-home}/shared-build"
   '';
 
-  # Both start only once their files are here
   systemd.user.services = {
     cv-mount = {
       Unit = {
         Description = "Mount the jobhunter CV folder";
         After = [ "network-online.target" ];
-        ConditionPathExists = "%h/.config/rclone/rclone.conf";
       };
       Service = {
         Type = "notify";
@@ -112,7 +118,9 @@ in
         ExecStart = "/run/current-system/sw/bin/rclone mount ociarm:jobhunter/cvs %h/Documents/cv --vfs-cache-mode full --vfs-cache-max-age 72h --dir-cache-time 10s --attr-timeout 5s --log-level NOTICE";
         ExecStop = "/run/wrappers/bin/fusermount3 -uz %h/Documents/cv";
         Restart = "on-failure";
-        RestartSec = 10;
+        RestartSec = 5;
+        RestartSteps = 6;
+        RestartMaxDelaySec = 300;
       };
       Install.WantedBy = [ "default.target" ];
     };
