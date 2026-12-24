@@ -116,7 +116,23 @@ in
     build-dir = "{cargo-cache-home}/shared-build"
   '';
 
+  systemd.user.timers.empty-trash = {
+    Unit.Description = "Empty the trash daily";
+    Timer = {
+      OnCalendar = "daily";
+      Persistent = true;
+    };
+    Install.WantedBy = [ "timers.target" ];
+  };
+
   systemd.user.services = {
+    empty-trash = {
+      Unit.Description = "Delete what has been in the trash for over 30 days";
+      Service = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.trash-cli}/bin/trash-empty -f --trash-dir=%h/.local/share/Trash 30";
+      };
+    };
     cv-mount = {
       Unit = {
         Description = "Mount the jobhunter CV folder";
