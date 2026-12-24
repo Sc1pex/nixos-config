@@ -46,6 +46,7 @@ in
     "uwsm/env-hyprland".text = ''
       export GTK_USE_PORTAL=1
       export GDK_DEBUG=portals
+      export _JAVA_AWT_WM_NONREPARENTING=1
     '';
     "rclone/rclone.conf".text = ''
       [ociarm]
@@ -82,6 +83,14 @@ in
     mimeType = [ "x-scheme-handler/claude" ];
     categories = [ "Utility" "Development" ];
     settings.StartupWMClass = "com.anthropic.Claude";
+  };
+
+  xdg.desktopEntries.vivado = {
+    name = "Vivado";
+    icon = "${config.home.homeDirectory}/distrobox-homes/vivado/Xilinx/2025.2/Vivado/doc/images/vivado_logo.png";
+    exec = "distrobox-enter -n vivado --no-workdir -- ${config.home.homeDirectory}/distrobox-homes/vivado/Xilinx/2025.2/Vivado/bin/vivado";
+    categories = [ "Development" "Electronics" ];
+    settings.StartupWMClass = "Vivado";
   };
 
   # The seeded files
