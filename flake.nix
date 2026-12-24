@@ -9,6 +9,9 @@
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
 
+    # Mesa 26.2.6: LEGO Batman hangs the graphics chip with 26.3
+    nixpkgs-mesa-26-2.url = "github:NixOS/nixpkgs/305c808dca6504500250e42a28e2c74f4d6d9f75";
+
     # My fork: Dux 2.2.1 with my own changes, on the branch "laptop"
     dux.url = "github:Sc1pex/dux-shell/v2.2.1-custom.5";
     dux-files.url = "github:duxlabs-dev/dux-files/v2.2.1";

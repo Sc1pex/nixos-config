@@ -338,6 +338,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-mesa-26-2": {
+      "locked": {
+        "lastModified": 1793235609,
+        "narHash": "sha256-AgdbPmkBr3S66VN+61cpS0CLCMQrlqiTxZOWVrsPJck=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "305c808dca6504500250e42a28e2c74f4d6d9f75",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "305c808dca6504500250e42a28e2c74f4d6d9f75",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1792773339,
@@ -428,7 +444,8 @@
         "dux-search": "dux-search",
         "home-manager": "home-manager",
         "nix-flatpak": "nix-flatpak",
-        "nixpkgs": "nixpkgs_6"
+        "nixpkgs": "nixpkgs_6",
+        "nixpkgs-mesa-26-2": "nixpkgs-mesa-26-2"
       }
     }
   },
