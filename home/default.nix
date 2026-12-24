@@ -88,7 +88,7 @@ in
   xdg.desktopEntries.vivado = {
     name = "Vivado";
     icon = "${config.home.homeDirectory}/distrobox-homes/vivado/Xilinx/2025.2/Vivado/doc/images/vivado_logo.png";
-    exec = "distrobox-enter -n vivado --no-workdir -- env _JAVA_AWT_WM_NONREPARENTING=1 ${config.home.homeDirectory}/distrobox-homes/vivado/Xilinx/2025.2/Vivado/bin/vivado";
+    exec = "distrobox-enter -n vivado --no-workdir -- env _JAVA_AWT_WM_NONREPARENTING=1 JAVA_TOOL_OPTIONS=-Dawt.useSystemAAFontSettings=on ${config.home.homeDirectory}/distrobox-homes/vivado/Xilinx/2025.2/Vivado/bin/vivado";
     categories = [ "Development" "Electronics" ];
     settings.StartupWMClass = "Vivado";
   };
