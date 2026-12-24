@@ -44,6 +44,7 @@ local floating = {
 for i, w in ipairs(floating) do
     hl.window_rule({ name = "floating-" .. i, match = { class = w.class }, float = true, center = true, size = w.size })
 end
+hl.window_rule({ name = "steam-dialogs", match = { class = "^(steam)$", title = "negative:^(Steam|Steam Big Picture Mode)$" }, float = true })
 -- An app that maximizes itself is handled in stacking.lua instead
 hl.window_rule({ name = "own-maximize", match = { class = ".*" }, suppress_event = "maximize" })
 -- Picture-in-picture video stays on top on every workspace

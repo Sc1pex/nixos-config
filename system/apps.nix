@@ -17,12 +17,18 @@ let
       done
     '';
   };
+
+  mesa-26-2 = pkgs.writeShellScriptBin "mesa-26-2" ''
+    export VK_DRIVER_FILES=${inputs.nixpkgs-mesa-26-2.legacyPackages.x86_64-linux.mesa}/share/vulkan/icd.d/intel_icd.x86_64.json
+    exec "$@"
+  '';
 in
 {
   programs = {
     steam = {
       enable = true;
       extraCompatPackages = [ pkgs.proton-ge-bin ];
+      extraPackages = [ mesa-26-2 ];
       package = pkgs.steam.override {
         extraEnv = {
           PROTON_ENABLE_WAYLAND = "1";
@@ -152,6 +158,7 @@ in
       "com.discordapp.Discord"
       "com.heroicgameslauncher.hgl"
       "com.usebottles.bottles"
+      "com.vysp3r.ProtonPlus"
       "be.alexandervanhee.gradia"
       "com.github.PintaProject.Pinta"
       "org.kicad.KiCad"
