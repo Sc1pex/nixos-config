@@ -44,6 +44,7 @@
     rclone
     powertop
     jq
+    killall
     # languages
     rustup
     nodejs_26
