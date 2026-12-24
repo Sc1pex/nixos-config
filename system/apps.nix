@@ -27,7 +27,6 @@ in
   programs = {
     steam = {
       enable = true;
-      extraCompatPackages = [ pkgs.proton-ge-bin ];
       extraPackages = [ mesa-26-2 ];
       package = pkgs.steam.override {
         extraEnv = {
