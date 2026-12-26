@@ -165,7 +165,7 @@
       ]
     }
   ],
-  "reduceMotion": true,
+  "motionDuration": -1,
   "currentThemeName": "custom",
   "weatherEnabled": false,
   "wellbeingEnabled": false,
