@@ -17,6 +17,7 @@
         "clock"
       ],
       "rightWidgets": [
+        "privacyIndicator",
         "systemTray",
         "clipboard",
         "notificationButton",
