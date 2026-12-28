@@ -176,4 +176,6 @@ in
   };
   # Install them in the background: Hyprland waits for startup to finish, and this would hold up login
   systemd.services.flatpak-managed-install.serviceConfig.Type = lib.mkForce "exec";
+
+  networking.firewall.interfaces."wl+".allowedUDPPorts = [ 59100 ]; # sound from AudioRelay
 }
