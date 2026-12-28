@@ -47,6 +47,10 @@ in
   };
 
   environment.systemPackages = with pkgs; [
+    pulseaudio # for pactl
+
+    openmw
+
     chromium
     vlc
     mangohud
