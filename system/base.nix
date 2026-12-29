@@ -23,6 +23,10 @@
       enable = true;
       extraSetFlags = [ "--operator=scipex" ];
     };
+    resolved = {
+      enable = true;
+      settings.Resolve.MulticastDNS = false; # avahi does that
+    };
     printing.enable = true;
     avahi = {
       enable = true;
