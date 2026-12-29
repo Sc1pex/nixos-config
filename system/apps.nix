@@ -108,6 +108,27 @@ in
       "text/css"
       "text/x-nix"
     ]
+    // opens "chromium-browser" [
+      "x-scheme-handler/http"
+      "x-scheme-handler/https"
+      "text/html"
+      "text/xml"
+      "application/xhtml+xml"
+      "application/rss+xml"
+      "application/rdf+xml"
+      "application/pdf"
+      "image/png"
+      "image/jpeg"
+      "image/gif"
+      "image/webp"
+      "image/avif"
+      "image/svg+xml"
+      "audio/flac"
+      "audio/ogg"
+      "audio/webm"
+      "video/ogg"
+      "video/webm"
+    ]
     // opens "dev.duxlabs.calendar" [
       "text/calendar"
       "x-scheme-handler/webcal"

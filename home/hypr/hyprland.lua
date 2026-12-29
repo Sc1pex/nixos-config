@@ -78,8 +78,8 @@ for i = 1, workspaces.count do
 end
 
 hl.bind(mod .. " + Return",    run("ghostty"))
-hl.bind(mod .. " + W",         run("flatpak run app.zen_browser.zen"))
-hl.bind(mod .. " + SHIFT + W", run("chromium"))
+hl.bind(mod .. " + W",         run("chromium"))
+hl.bind(mod .. " + SHIFT + W", run("flatpak run app.zen_browser.zen"))
 hl.bind(mod .. " + E",         run("dfiles open --new-window"))
 hl.bind(mod .. " + SHIFT + C", hl.dsp.window.close())
 hl.bind("ALT + Tab",           windows.step(1))
