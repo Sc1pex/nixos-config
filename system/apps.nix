@@ -61,6 +61,14 @@ in
     (dux "dux-search")
     transmission_4-gtk
     mission-center
+    # Without a default, email links would open whichever browser is found first
+    (makeDesktopItem {
+      name = "no-email";
+      desktopName = "No email app";
+      exec = "${coreutils}/bin/true";
+      noDisplay = true;
+      mimeTypes = [ "x-scheme-handler/mailto" ];
+    })
     (blender.override { oneapiSupport = true; })
   ];
 
@@ -109,6 +117,7 @@ in
       "text/x-nix"
     ]
     // opens "chromium-browser" [
+      "x-scheme-handler/chrome"
       "x-scheme-handler/http"
       "x-scheme-handler/https"
       "text/html"
@@ -117,23 +126,41 @@ in
       "application/rss+xml"
       "application/rdf+xml"
       "application/pdf"
+      "video/ogg"
+      "video/webm"
+    ]
+    // opens "org.gnome.Loupe" [
       "image/png"
       "image/jpeg"
       "image/gif"
       "image/webp"
       "image/avif"
       "image/svg+xml"
-      "audio/flac"
-      "audio/ogg"
-      "audio/webm"
-      "video/ogg"
-      "video/webm"
+      "image/bmp"
+      "image/tiff"
     ]
+    // opens "vlc" [
+      "audio/flac"
+      "audio/x-flac"
+      "audio/ogg"
+      "audio/x-vorbis+ogg"
+      "audio/opus"
+      "audio/x-opus+ogg"
+      "audio/mpeg"
+      "audio/mp4"
+      "audio/aac"
+      "audio/wav"
+      "audio/x-wav"
+      "audio/vnd.wave"
+      "audio/webm"
+    ]
+    // opens "no-email" [ "x-scheme-handler/mailto" ]
     // opens "dev.duxlabs.calendar" [
       "text/calendar"
       "x-scheme-handler/webcal"
       "x-scheme-handler/webcals"
     ];
+  xdg.mime.removedAssociations."x-scheme-handler/mailto" = "app.zen_browser.zen.desktop";
 
   # Its windows for opening and saving files, in apps that ask the system for one. To go back, remove this
   # and the two lines in home/default.nix under uwsm/env-hyprland.
