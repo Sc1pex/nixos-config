@@ -206,6 +206,7 @@ in
       "app.zen_browser.zen"
       "net.audiorelay.AudioRelay"
       "com.stremio.Stremio"
+      "org.gnome.NetworkDisplays"
       "com.github.tchx84.Flatseal"
       "com.discordapp.Discord"
       "com.heroicgameslauncher.hgl"
