@@ -37,6 +37,10 @@
 
   services = {
     fwupd.enable = true;
+    # The Keychron receiver often fails to restore after sleep, which freezes the wakeup for 5 seconds
+    udev.extraRules = ''
+      ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="3434", ATTR{idProduct}=="d028", ATTR{power/persist}="0"
+    '';
     udev.packages = [
       (pkgs.runCommand "xilinx-digilent-udev-rules" { } ''
         install -Dm644 ${../files/52-xilinx-digilent-usb.rules} $out/lib/udev/rules.d/52-xilinx-digilent-usb.rules
